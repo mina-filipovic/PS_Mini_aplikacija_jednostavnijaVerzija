@@ -14,5 +14,8 @@ public enum Zanr {
     POEZIJA,
     ISTORIJSKI,
     NAUCNA_FANTASTIKA,
-    DETEKTIVSKI;
+    DETEKTIVSKI,
+    NOVEL,
+    TRAGEDY,
+    HISTORICAL_NOVEL;
 }

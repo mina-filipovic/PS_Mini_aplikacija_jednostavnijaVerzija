@@ -26,7 +26,8 @@ public class GlavnaForma extends javax.swing.JFrame {
     public GlavnaForma() {
         initComponents();
         kontroler = Controller.getInstance();
-        ModelTabeleKnjige modelTabele = new ModelTabeleKnjige(kontroler.getListaKnjiga());
+       // ModelTabeleKnjige modelTabele = new ModelTabeleKnjige(kontroler.getListaKnjiga());
+       ModelTabeleKnjige modelTabele = new ModelTabeleKnjige(kontroler.ucitajListuKnjigaIzBaze());
         jTable1Knjige.setModel(modelTabele);
     }
 
@@ -174,8 +175,10 @@ public class GlavnaForma extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Morate selektovati knjigu koju zelite obrisati!", "Upozorenje", JOptionPane.WARNING_MESSAGE);
             return;
         }else{
+            ModelTabeleKnjige mtk = (ModelTabeleKnjige) jTable1Knjige.getModel();
+            int id = mtk.getListaKnjiga().get(selektovaniRed).getId();
             Controller kontroler= Controller.getInstance();
-            kontroler.obrisiKnjigu(selektovaniRed);
+            kontroler.obrisiKnjigu(id);
             
             //Azurirati tabelu
             osveziTabelu();
@@ -199,7 +202,7 @@ public class GlavnaForma extends javax.swing.JFrame {
             return;
         }
         //ovo je knjiga koju mi menjamo
-        Knjiga selektovanaKnjiga = kontroler.getInstance().getListaKnjiga().get(selektovaniRed);
+        Knjiga selektovanaKnjiga = kontroler.ucitajListuKnjigaIzBaze().get(selektovaniRed);
         FormaKnjiga fk = new FormaKnjiga(this, true, selektovanaKnjiga);
         fk.setVisible(true);
     }//GEN-LAST:event_jButtonIzmeniActionPerformed
@@ -247,7 +250,11 @@ public class GlavnaForma extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     void osveziTabelu() {
-        ModelTabeleKnjige modelTabele =  (ModelTabeleKnjige) jTable1Knjige.getModel();
-        modelTabele.osveziPodatke();
+        
+        ModelTabeleKnjige modelTabele = new ModelTabeleKnjige(kontroler.ucitajListuKnjigaIzBaze());
+        jTable1Knjige.setModel(modelTabele);
+        
+      //  ModelTabeleKnjige modelTabele =  (ModelTabeleKnjige) jTable1Knjige.getModel();
+     //modelTabele.osveziPodatke();
     }
 }

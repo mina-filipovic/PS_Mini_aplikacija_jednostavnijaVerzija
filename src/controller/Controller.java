@@ -4,6 +4,7 @@
  */
 package controller;
 
+import baza.DBBroker;
 import java.util.ArrayList;
 import java.util.List;
 import model.Knjiga;
@@ -16,6 +17,7 @@ import model.Zanr;
  */
 public class Controller {
     
+    private DBBroker dbb;
     private List<Knjiga>listaKnjiga=new ArrayList<>();;
     private List<Autor> listaAutora= new ArrayList<>();;
 
@@ -29,8 +31,10 @@ public class Controller {
     
     
     private Controller() {
+        dbb = new DBBroker();
         
-        Autor autor1= new Autor("Ivo", "Andric",1892,"Biografije autora Ive Anddrica");
+        
+      /*  Autor autor1= new Autor("Ivo", "Andric",1892,"Biografije autora Ive Anddrica");
         Autor autor2= new Autor("Danilo", "Kis",1935,"Biografije autora Danila Kisa");
         Autor autor3= new Autor("Mesa", "Selimovic",1910,"Mesa Selimovic je rodjen u BiH");
         
@@ -46,7 +50,7 @@ public class Controller {
         
         listaAutora.add(autor1);
         listaAutora.add(autor2);
-        listaAutora.add(autor3);
+        listaAutora.add(autor3);*/
         
     
     
@@ -68,14 +72,32 @@ public class Controller {
         this.listaAutora = listaAutora;
     }
 
-    public void obrisiKnjigu(int selektovaniRed) {
-        listaKnjiga.remove(selektovaniRed);
+    public void obrisiKnjigu(int id) {
+        
+        dbb.obrisiKnjigu(id);
+       // listaKnjiga.remove(selektovaniRed);
     }
 
     public void dodajKnjigu(Knjiga novaKnjiga) {
-        listaKnjiga.add(novaKnjiga);
-        System.out.println("Knjiga je dodata!");
-        System.out.println(listaKnjiga);
+        
+        dbb.dodajKnjigu(novaKnjiga);
+        
+        //listaKnjiga.add(novaKnjiga);
+        //System.out.println("Knjiga je dodata!");
+        //System.out.println(listaKnjiga);
+    }
+
+    public List<Knjiga> ucitajListuKnjigaIzBaze() {
+        
+       return dbb.ucitajListuKnjigaIzBaze();
+    }
+
+    public List<Autor> ucitajListuAutoraIzBaze() {
+        return dbb.ucitajListuAutoraIzBaze();
+    }
+
+    public void azurirajKnjigu(Knjiga knjigaZaIzmenu) {
+         dbb.azurirajKnjigu(knjigaZaIzmenu);
     }
     
     

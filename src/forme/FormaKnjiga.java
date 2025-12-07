@@ -220,6 +220,8 @@ public class FormaKnjiga extends javax.swing.JDialog {
        knjigaZaIzmenu.setNaslov(naziv);
        knjigaZaIzmenu.setGodinaIzdanja(godIzdanja);
        knjigaZaIzmenu.setZanr(zanr);
+       
+       kontroler.azurirajKnjigu(knjigaZaIzmenu);
        gf.osveziTabelu();
        JOptionPane.showMessageDialog(this,"Knjiga je uspesno izmenjena :)","Uspesno", JOptionPane.INFORMATION_MESSAGE);
        this.dispose();
@@ -247,7 +249,7 @@ public class FormaKnjiga extends javax.swing.JDialog {
         //prvo treba da iz comboBoxa izbrise sve stavke ukoliko su popunjene
         jComboBoxAutori.removeAllItems();
         //treba da iz kontrolera izvucemo listu svih autora
-        List<Autor>autori= kontroler.getListaAutora();
+        List<Autor>autori= Controller.getInstance().ucitajListuAutoraIzBaze();
         //iz ove liste koju smo dodali jedan po jedan obj treba da dodamo u comboBox
         for (Autor autor : autori) {
             jComboBoxAutori.addItem(autor);
